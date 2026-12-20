@@ -1,7 +1,7 @@
 namespace vcs_pack;
 
 import std;
-import .internal.core;
+import .internal.vcs_pack_core;
 
 struct PackObjHdr {
     ok:           bool = false,
@@ -24,7 +24,7 @@ fn read_object(data: const u8[:]) -> PackObjHdr {
     }
     let first = data[0] as i64;
     let obj_type = (first >> 4) & 7;
-    if !core::valid_pack_type(obj_type) {
+    if !vcs_pack_core::valid_pack_type(obj_type) {
         return PackObjHdr { ok: false, rc: 2, .. };
     }
     var sz:    i64 = first & 15;
