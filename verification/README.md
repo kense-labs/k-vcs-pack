@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `471f610a8f4d43a52a973e6347e9d37bd3d40563`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `b9b76a1478906cea50086c757d76824835e3399a`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Git 压缩对象包（PACK v2）对象头解码器，解析首字节类型（commit/tree/blob/tag/ofs_delta/ref_delta）与变长大小，拒绝非法类型 0 与 5。
 - [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 12 个，为假的有 12 个。
 - 输入边界为全部 8 种对象类型码（0..7）× 续字节标志共 32 组对象头解码校验。
-- 契约文件 SHA-256 为 `4f97183975d060cf56b912d5723a7af53dd1de194ac1aa3ddf4c9cf6dc8ea618`。
+- 契约文件 SHA-256 为 `5080abad3f0856e1c1869b7e46993e3c5fa60c9bf98fd31616e39f50f5f6dadf`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if !core::valid_pack_type(obj_type) {` 改为 `    if obj_type == 0 {` 后，第 15 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if !vcs_pack_core::valid_pack_type(obj_type) {` 改为 `    if obj_type == 0 {` 后，第 15 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

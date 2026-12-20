@@ -1,6 +1,6 @@
 # k-vcs-pack
 
-K0937 · 压缩对象包读取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0937 · 压缩对象包读取 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Git 压缩对象包（PACK v2）对象头解码器，解析首字节类型（commit/tree/blob/tag/ofs_delta/ref_delta）与变长大小，拒绝非法类型 0 与 5。
 
@@ -11,7 +11,7 @@ Git 压缩对象包（PACK v2）对象头解码器，解析首字节类型（com
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import vcs_pack;`：
 
 ```sh
-k add kense-labs/k-vcs-pack --version "^0.1.0"
+k add kense-labs/k-vcs-pack --version "^0.1.1"
 k lock
 k audit
 ```
