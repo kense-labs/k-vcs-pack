@@ -1,0 +1,8 @@
+{
+  "scope": "Git 压缩对象包（PACK v2）对象头解码器，解析首字节类型（commit/tree/blob/tag/ofs_delta/ref_delta）与变长大小，拒绝非法类型 0 与 5。",
+  "domain": "全部 8 种对象类型码（0..7）× 续字节标志共 32 组对象头解码校验。",
+  "mutant": [
+    "    if !core::valid_pack_type(obj_type) {",
+    "    if obj_type == 0 {"
+  ]
+}
