@@ -11,14 +11,14 @@ struct PackObjHdr {
     header_bytes: i64  = 0,
 }
 
-fn pack_diagnostic(rc: i64) -> const u8[:] {
+inline fn pack_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "truncated_pack_object_header"; }
     if rc == 2 { return "invalid_pack_object_type"; }
     return "unknown_error";
 }
 
-fn read_object(data: const u8[:]) -> PackObjHdr {
+inline fn read_object(data: const u8[:]) -> PackObjHdr {
     if data.len == 0 {
         return PackObjHdr { ok: false, rc: 1, .. };
     }
